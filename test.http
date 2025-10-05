@@ -1,0 +1,9 @@
+POST http://localhost:11434/api/generate
+Content-Type: application/json
+
+{
+  "model": "gemma:2b",
+  "format": "json",
+  "stream": false,
+  "prompt": "You are an expert feedback analyst. Analyze each feedback item in the following numbered list.\nYou MUST respond with a single, valid JSON array of objects. Do not include any other text or markdown.\nEach object in the array must have this exact structure: {\"id\": number, \"text\": \"The original feedback.\", \"priority\": \"High Priority / Urgent\" | \"Medium Priority / Important\" | \"Low Priority\", \"impact\": \"High\" | \"Medium\" | \"Low\", \"category\": \"Bug Report\" | \"Feature Request\" | \"UI/UX Feedback\" | \"Performance Issue\" | \"Other\"}.\nThe 'id' must match the number from the input list.\n\nHere is the feedback list:\n1. URGENT - No new users can sign up! The registration button is completely broken and gives a server error. We are losing customers.\n2. I absolutely love the new dashboard design, it's so clean! A small suggestion would be to add a dark mode for working at night.\n3. The main reports page is so slow it's unusable. It takes almost a minute to load the data for the last 7 days.\n4. It would be a game-changer if you could integrate with Zapier. That would let us connect our feedback to hundreds of other tools.\n5. I accidentally deleted my entire project because the delete button is right next to the save button and there was no confirmation warning. All my work is gone!\n6. When I export the data to CSV, all the dates are in the wrong format and it messes up my spreadsheets.\n7. The purple color you use for links is a little hard to read against the gray background."
+}
